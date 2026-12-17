@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plain-English Blog | Ochenge Builds</title>
+  <meta
+    name="description"
+    content="5 plain-English articles on website speed, custom HTML/CSS/JS vs. builders, conversion redesigns, and working with developers—from Ochenge Builds."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .blog-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      color: var(--text-light);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .blog-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .article-reader {
+      display: none;
+      margin-top: 40px;
+      background-color: #ffffff;
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 36px;
+      max-width: 860px;
+    }
+
+    .article-reader.open {
+      display: block;
+    }
+
+    .article-reader h3 {
+      margin-top: 22px;
+      font-size: 1.15rem;
+      color: var(--text-light);
+    }
+
+    .article-reader p {
+      margin-top: 12px;
+      color: var(--text-muted-light);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .article-reader ul {
+      margin-top: 12px;
+      padding-left: 20px;
+      color: var(--text-muted-light);
+      display: grid;
+      gap: 8px;
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 960px) {
+      .blog-grid-5 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Ochenge Builds",
+      "founder": {
+        "@type": "Person",
+        "name": "Henry Ochenge"
+      },
+      "foundingDate": "2018",
+      "areaServed": "Worldwide",
+      "sameAs": [
+        "https://www.facebook.com/ochengebuilds",
+        "https://www.instagram.com/ochengebuilds"
+      ]
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-badge">OB</span>
+        <span class="brand-name-group">
+          <span class="brand-title">Ochenge Builds</span>
+          <span class="brand-tagline">Est. 2018 &bull; Web &amp; Conversion</span>
+        </span>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-dropdown" id="servicesDropdown">
+          <button class="dropdown-toggle" id="servicesDropdownBtn" type="button">
+            Services <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-panel">
+            <a href="index.html#services">All Services</a>
+            <a href="index.html#services">Custom HTML/CSS/JS</a>
+            <a href="index.html#services">Shopify &amp; E-Commerce</a>
+            <a href="index.html#services">Wix, Squarespace &amp; WordPress</a>
+            <a href="index.html#services">Speed &amp; Conversion Fixes</a>
+          </div>
+        </li>
+        <li><a href="index.html#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="blog.html" class="nav-link active">Blog</a></li>
+        <li><a href="audit.html" class="nav-link">Free Audit</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Dark Header Band -->
+    <section class="section-dark" style="padding: 64px 0;">
+      <div class="container">
+        <span class="eyebrow">Plain-English Notes</span>
+        <h1>
+          Simple Guides For <span class="accent-text">Better Websites</span>
+        </h1>
+        <p class="lead-dark" style="margin-top: 12px; max-width: 680px;">
+          No heavy tech talk or confusing buzzwords. Just practical tips on speed, conversions, platforms, and getting reliable help for your site.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Filterable 5 Articles -->
+    <section class="section-light">
+      <div class="container">
+        <div class="blog-filter-bar" id="blogFilterBar">
+          <button class="filter-btn active" type="button" data-filter="all">All Posts (5)</button>
+          <button class="filter-btn" type="button" data-filter="speed">Speed</button>
+          <button class="filter-btn" type="button" data-filter="platforms">Platforms</button>
+          <button class="filter-btn" type="button" data-filter="conversions">Conversions</button>
+          <button class="filter-btn" type="button" data-filter="clients">Working Together</button>
+        </div>
+
+        <div class="blog-grid-5" id="blogArticlesGrid">
+          <!-- Post 1 -->
+          <article class="blog-card" data-category="speed">
+            <div class="blog-banner">Speed Fixes</div>
+            <div class="blog-body">
+              <span class="blog-cat">Speed</span>
+              <h3>Why Slow Pages Make Visitors Leave Before Reading A Word</h3>
+              <p>Oversized photos, heavy sliders, and extra scripts add up fast—especially on mobile connections.</p>
+              <button class="blog-link read-post-btn" type="button" data-post="1" style="background:none;border:none;text-align:left;cursor:pointer;padding:0;">
+                Read plain-English guide &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Post 2 -->
+          <article class="blog-card" data-category="platforms">
+            <div class="blog-banner">Custom vs Builders</div>
+            <div class="blog-body">
+              <span class="blog-cat">Platforms</span>
+              <h3>Custom HTML/CSS/JS vs. Shopify, Wix, Squarespace &amp; WordPress</h3>
+              <p>How to pick the right setup without overpaying or getting boxed into a clunky tool.</p>
+              <button class="blog-link read-post-btn" type="button" data-post="2" style="background:none;border:none;text-align:left;cursor:pointer;padding:0;">
+                Read plain-English guide &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Post 3 -->
+          <article class="blog-card" data-category="conversions">
+            <div class="blog-banner">Conversion Redesign</div>
+            <div class="blog-body">
+              <span class="blog-cat">Conversions</span>
+              <h3>5 Signs Your Website Looks Okay—But Isn’t Bringing In Buyers</h3>
+              <p>Unclear buttons, hidden offers, and crowded layouts quietly cost leads every week.</p>
+              <button class="blog-link read-post-btn" type="button" data-post="3" style="background:none;border:none;text-align:left;cursor:pointer;padding:0;">
+                Read plain-English guide &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Post 4 -->
+          <article class="blog-card" data-category="clients">
+            <div class="blog-banner">No Ghosting</div>
+            <div class="blog-body">
+              <span class="blog-cat">Working Together</span>
+              <h3>How To Spot A Reliable Web Developer Before Paying A Deposit</h3>
+              <p>Simple questions that save you from missed deadlines, silence, and surprise extra charges.</p>
+              <button class="blog-link read-post-btn" type="button" data-post="4" style="background:none;border:none;text-align:left;cursor:pointer;padding:0;">
+                Read plain-English guide &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Post 5 -->
+          <article class="blog-card" data-category="conversions">
+            <div class="blog-banner">Mobile First</div>
+            <div class="blog-body">
+              <span class="blog-cat">Conversions</span>
+              <h3>Checking Your Website On A Real Phone Before Anything Else</h3>
+              <p>Small text, cramped buttons, and sideways scrolling turn away mobile shoppers in seconds.</p>
+              <button class="blog-link read-post-btn" type="button" data-post="5" style="background:none;border:none;text-align:left;cursor:pointer;padding:0;">
+                Read plain-English guide &rarr;
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Inline Plain-English Reader -->
+        <div class="article-reader" id="articleReader">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
+            <span class="blog-cat" id="readerCategory">Speed</span>
+            <button id="closeReaderBtn" type="button" class="btn btn-outline-dark" style="padding:8px 14px;font-size:0.85rem;">
+              Close Article
+            </button>
+          </div>
+          <h2 id="readerTitle" style="margin-top: 10px;"></h2>
+          <div id="readerBody"></div>
+          <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-light);">
+            <a href="audit.html" class="btn btn-accent">Want Me To Check Your Site? Get A Free Audit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bottom CTA Band -->
+    <section class="section-dark">
+      <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+        <div>
+          <span class="eyebrow">Free Website Audit</span>
+          <h2>Rather have me look directly at your site?</h2>
+          <p class="lead-dark" style="margin-top: 8px;">
+            Submit your site on the Audit page or DM <strong>"AUDIT"</strong> to <strong>@ochengebuilds</strong>.
+          </p>
+        </div>
+        <a href="audit.html" class="btn btn-accent">Request Free Website Audit</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-mark" style="margin-bottom: 14px;">
+            <span class="brand-badge">OB</span>
+            <span class="brand-name-group">
+              <span class="brand-title">Ochenge Builds</span>
+              <span class="brand-tagline">Est. 2018 &bull; Worldwide</span>
+            </span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted-dark);">
+            Web development, speed fixes, and conversion redesigns by Henry Ochenge.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#portfolio">Portfolio</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="audit.html">Free Audit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="index.html#services">Custom HTML/CSS/JS</a></li>
+            <li><a href="index.html#services">Shopify Stores</a></li>
+            <li><a href="index.html#services">Wix &amp; Squarespace</a></li>
+            <li><a href="index.html#services">WordPress &amp; Speed Fixes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Let’s Talk</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted-dark); margin-bottom: 14px;">
+            DM <strong>"AUDIT"</strong> to <strong>@ochengebuilds</strong> on Facebook or Instagram.
+          </p>
+          <a href="audit.html" class="btn btn-accent">Free Website Audit</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2027 Ochenge Builds. All rights reserved.</span>
+        <span>Facebook &amp; Instagram: @ochengebuilds</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll("#blogArticlesGrid .blog-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+          cards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.style.display = match ? "flex" : "none";
+          });
+        });
+      });
+
+      const posts = {
+        1: {
+          cat: "Speed",
+          title: "Why Slow Pages Make Visitors Leave Before Reading A Word",
+          html: `
+            <p>Picture this: you run a ad or share a link on social media, someone taps it on their phone, and the screen sits there loading while a spinner turns. Even if your product or service is top-notch, people don’t wait around anymore—they hit back.</p>
+            <p>A slow website doesn’t just test patience. To a visitor, a sluggish page feels unfinished or risky, especially when they are about to spend money or share their contact details.</p>
+            <h3>What Usually Slows Everyday Websites Down?</h3>
+            <ul>
+              <li><strong>Giant image files:</strong> Uploading straight from a camera or design tool at full print size instead of sizing it cleanly for the web.</li>
+              <li><strong>Too many heavy add-ons and sliders:</strong> Auto-playing carousels, extra tracking scripts, or unused plugins all load in the background before the visitor sees your main offer.</li>
+              <li><strong>Cluttered top sections:</strong> Packing too much into the very first screen makes the browser work harder and makes it harder for visitors to focus.</li>
+            </ul>
+            <h3>What To Fix First</h3>
+            <p>You don’t need a complicated overhaul to feel a real difference. Start by resizing heavy pictures, removing things you don’t actually need, and making sure your main headline and button appear fast on a normal phone connection.</p>
+          `
+        },
+        2: {
+          cat: "Platforms",
+          title: "Custom HTML/CSS/JS vs. Shopify, Wix, Squarespace & WordPress",
+          html: `
+            <p>One of the biggest traps business owners fall into is thinking there’s one "best" website tool for everyone. In reality, each option shines for a different kind of business and workflow.</p>
+            <h3>When Custom HTML, CSS &amp; Vanilla JavaScript Makes Sense</h3>
+            <p>Hand-coded pages are lean, fast, and flexible. If you want a crisp business site, landing page, or portfolio without heavy page-builder bloat or recurring builder lock-in, clean custom code gives you speed and full control.</p>
+            <h3>When Shopify, Wix, Squarespace, or WordPress Fits Better</h3>
+            <ul>
+              <li><strong>Shopify:</strong> Great when selling physical products, managing inventory, and running a smooth checkout is at the center of your business.</li>
+              <li><strong>Wix &amp; Squarespace:</strong> Helpful if you want a visual builder where you or your team can make straightforward text or photo updates yourself.</li>
+              <li><strong>WordPress:</strong> Useful for content-heavy sites and blogs—as long as it isn’t weighed down by dozens of conflicting plugins.</li>
+            </ul>
+            <h3>How To Choose Without Overthinking</h3>
+            <p>Pick the setup that matches what you sell today and how you like to manage updates. A well-built simple site beats a complicated site nobody wants to touch.</p>
+          `
+        },
+        3: {
+          cat: "Conversions",
+          title: "5 Signs Your Website Looks Okay—But Isn’t Bringing In Buyers",
+          html: `
+            <p>Many business owners tell me, "My site looks fine, people just aren’t messaging or buying." Looking "okay" is often the problem—a website can look tidy and still leave visitors guessing what to do next.</p>
+            <h3>5 Quiet Things That Hurt Conversions</h3>
+            <ul>
+              <li><strong>Clever headlines with no clear offer:</strong> If someone lands on your page and can’t tell what you do in five seconds, they drift away.</li>
+              <li><strong>Too many competing buttons:</strong> When every section pushes a different action, visitors hesitate instead of picking one clear next step.</li>
+              <li><strong>Hiding key details:</strong> Making people hunt for pricing, turnaround expectations, shipping notes, or how to contact you creates friction.</li>
+              <li><strong>No real proof or clarity:</strong> Visitors want plain-English reassurance that you understand their problem and will actually follow through.</li>
+              <li><strong>Forms that feel like homework:</strong> Asking for too much information upfront scares off busy people who just want a quick answer.</li>
+            </ul>
+            <p>Small conversion tweaks—like tightening your top headline, making your main button obvious, and removing distractions—often do more for sales than adding more pages.</p>
+          `
+        },
+        4: {
+          cat: "Working Together",
+          title: "How To Spot A Reliable Web Developer Before Paying A Deposit",
+          html: `
+            <p>Being ghosted by a developer—or getting confusing answers whenever you ask a basic question—is exhausting. You shouldn’t have to chase someone just to find out where your own project stands.</p>
+            <h3>Questions Worth Asking Before You Start</h3>
+            <ul>
+              <li><strong>Can you explain this in plain English?</strong> Good builders can explain what they’re doing and why without hiding behind heavy jargon.</li>
+              <li><strong>What is included—and what is the timeline?</strong> Clear scope and realistic expectations prevent awkward surprises halfway through.</li>
+              <li><strong>How will we stay in touch?</strong> Knowing how often you’ll get updates gives you peace of mind from day one.</li>
+              <li><strong>Will I own my site and accounts?</strong> You should always stay in control of your domain, accounts, and finished work.</li>
+            </ul>
+            <p>Reliability isn’t complicated: show up when you say you will, keep communication clear, and treat the client’s time with respect.</p>
+          `
+        },
+        5: {
+          cat: "Conversions",
+          title: "Checking Your Website On A Real Phone Before Anything Else",
+          html: `
+            <p>Most business owners design or review their website on a wide laptop or desktop monitor. Meanwhile, a huge share of your visitors are opening your link on a phone—often while multitasking or on mobile data.</p>
+            <h3>Common Mobile Mistakes Visitors Notice Immediately</h3>
+            <ul>
+              <li><strong>Text that feels too small or cramped:</strong> Pinching and zooming just to read a paragraph gets old fast.</li>
+              <li><strong>Buttons that are hard to tap or buried below clutter:</strong> If a visitor has to scroll past walls of text to find a button or form, many won’t bother.</li>
+              <li><strong>Elements spilling sideways:</strong> A single wide image or box pushing the screen sideways makes a site feel broken on mobile.</li>
+            </ul>
+            <p>Pull your site up on your own phone right now, scroll through it like a first-time visitor, and notice every spot where you pause or squint. Those are usually the exact spots costing you leads.</p>
+          `
+        }
+      };
+
+      const reader = document.getElementById("articleReader");
+      const readerCat = document.getElementById("readerCategory");
+      const readerTitle = document.getElementById("readerTitle");
+      const readerBody = document.getElementById("readerBody");
+      const closeReaderBtn = document.getElementById("closeReaderBtn");
+
+      document.querySelectorAll(".read-post-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const post = posts[btn.dataset.post];
+          if (!post || !reader) return;
+          readerCat.textContent = post.cat;
+          readerTitle.textContent = post.title;
+          readerBody.innerHTML = post.html;
+          reader.classList.add("open");
+          reader.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      closeReaderBtn?.addEventListener("click", () => {
+        reader?.classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Website Audit | Ochenge Builds</title>
+  <meta
+    name="description"
+    content="Request a Free Website Audit from Henry Ochenge at Ochenge Builds. Get plain-English feedback on speed, mobile usability, and conversions—or DM 'AUDIT' to @ochengebuilds."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    .audit-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .audit-card {
+      background-color: #ffffff;
+      color: var(--text-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 32px;
+    }
+
+    .audit-card-dark {
+      background-color: var(--bg-dark-elevated);
+      color: var(--text-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 32px;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #111111;
+      font-size: 0.95rem;
+    }
+
+    .field-control:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .dm-snippet-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: #0a0a0a;
+      border: 1px solid var(--border-dark);
+      color: #f3f4f6;
+      font-size: 0.92rem;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .audit-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Ochenge Builds",
+      "founder": {
+        "@type": "Person",
+        "name": "Henry Ochenge"
+      },
+      "foundingDate": "2018",
+      "areaServed": "Worldwide",
+      "sameAs": [
+        "https://www.facebook.com/ochengebuilds",
+        "https://www.instagram.com/ochengebuilds"
+      ]
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-badge">OB</span>
+        <span class="brand-name-group">
+          <span class="brand-title">Ochenge Builds</span>
+          <span class="brand-tagline">Est. 2018 &bull; Web &amp; Conversion</span>
+        </span>
+      </a>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-dropdown" id="servicesDropdown">
+          <button class="dropdown-toggle" id="servicesDropdownBtn" type="button">
+            Services <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="dropdown-panel">
+            <a href="index.html#services">All Services</a>
+            <a href="index.html#services">Custom HTML/CSS/JS</a>
+            <a href="index.html#services">Shopify &amp; E-Commerce</a>
+            <a href="index.html#services">Wix, Squarespace &amp; WordPress</a>
+            <a href="index.html#services">Speed &amp; Conversion Fixes</a>
+          </div>
+        </li>
+        <li><a href="index.html#portfolio" class="nav-link">Portfolio</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="blog.html" class="nav-link">Blog</a></li>
+        <li><a href="audit.html" class="nav-link active">Free Audit</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Dark Header -->
+    <section class="section-dark" style="padding: 64px 0;">
+      <div class="container">
+        <span class="eyebrow">Free Website Audit</span>
+        <h1>
+          Get A Straight-Talking Look At <span class="accent-text">Your Website</span>
+        </h1>
+        <p class="lead-dark" style="margin-top: 12px; max-width: 680px;">
+          Tell me about your site below—or copy the quick <strong>"AUDIT"</strong> message and send it straight to <strong>@ochengebuilds</strong> on Facebook or Instagram.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Audit Form + One-Click DM Helper -->
+    <section class="section-light">
+      <div class="container audit-layout">
+
+        <!-- Audit Request Form -->
+        <div class="audit-card">
+          <span class="eyebrow">Request Your Audit</span>
+          <h2 style="margin-bottom: 8px;">Where Should I Send Your Notes?</h2>
+          <p class="lead-light" style="font-size: 0.95rem; margin-bottom: 24px;">
+            Written in plain everyday English—no tech buzzwords, no pushy sales script.
+          </p>
+
+          <form id="auditRequestForm">
+            <div class="field-group">
+              <label for="auditName">Your Name</label>
+              <input
+                type="text"
+                id="auditName"
+                class="field-control"
+                placeholder="e.g. Grace Mwangi"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="auditEmail">Your Email</label>
+              <input
+                type="email"
+                id="auditEmail"
+                class="field-control"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="auditUrl">Current Website Link (or "No site yet")</label>
+              <input
+                type="text"
+                id="auditUrl"
+                class="field-control"
+                placeholder="https://yourwebsite.com"
+                required
+              />
+            </div>
+
+            <div class="field-group">
+              <label for="auditPlatform">Current Setup / Goal</label>
+              <select id="auditPlatform" class="field-control">
+                <option value="Speed Fix">Speed Fix (site feels slow)</option>
+                <option value="Conversion Redesign">Conversion Redesign (traffic not converting)</option>
+                <option value="Custom HTML/CSS/JS Build">New Custom-Coded Website (HTML/CSS/JS)</option>
+                <option value="Shopify Store">Shopify Store Build or Tweaks</option>
+                <option value="Wix / Squarespace / WordPress">Wix, Squarespace, or WordPress Help</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="auditNotes">What’s Frustrating You Most Right Now?</label>
+              <textarea
+                id="auditNotes"
+                rows="4"
+                class="field-control"
+                placeholder="Example: Visitors click my link on their phone, but few message or buy—and my old developer stopped replying."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="width: 100%;">
+              Prepare My Free Audit Request
+            </button>
+
+            <div class="status-banner" id="auditStatusBanner">
+              Your audit summary is ready below! You can copy it or send it straight to <strong>@ochengebuilds</strong>.
+            </div>
+          </form>
+        </div>
+
+        <!-- One-Click DM / Copy Helper -->
+        <div class="audit-card-dark">
+          <span class="eyebrow">Fastest Social Option</span>
+          <h3>DM "AUDIT" To @ochengebuilds</h3>
+          <p class="lead-dark" style="font-size: 0.94rem; margin-top: 8px;">
+            Prefer messaging on Facebook or Instagram? Copy this ready-to-paste note with one click:
+          </p>
+
+          <div class="dm-snippet-box" id="dmMessageText">
+            AUDIT — Hi Henry! I’d love a Free Website Audit for [my website URL]. Main goal: faster speed &amp; more customers.
+          </div>
+
+          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn-accent" id="copyAuditBtn">
+              <i class="fa-regular fa-copy"></i> Copy "AUDIT" Message
+            </button>
+            <span id="copyFeedback" style="align-self: center; font-size: 0.85rem; color: #4ade80;"></span>
+          </div>
+
+          <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border-dark);">
+            <h4 style="margin-bottom: 12px;">Message Directly On Social</h4>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a
+                href="https://www.facebook.com/ochengebuilds"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-light"
+              >
+                <i class="fa-brands fa-facebook"></i> Facebook
+              </a>
+              <a
+                href="https://www.instagram.com/ochengebuilds"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-light"
+              >
+                <i class="fa-brands fa-instagram"></i> Instagram
+              </a>
+            </div>
+          </div>
+
+          <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border-dark);">
+            <h4 style="margin-bottom: 10px;">What You Get</h4>
+            <ul class="ba-checklist">
+              <li><i class="fa-solid fa-check"></i>Plain-English speed &amp; mobile check</li>
+              <li><i class="fa-solid fa-check"></i>Clarity &amp; call-to-action review</li>
+              <li><i class="fa-solid fa-check"></i>Practical next steps with zero pressure</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-mark" style="margin-bottom: 14px;">
+            <span class="brand-badge">OB</span>
+            <span class="brand-name-group">
+              <span class="brand-title">Ochenge Builds</span>
+              <span class="brand-tagline">Est. 2018 &bull; Worldwide</span>
+            </span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted-dark);">
+            Web development, speed fixes, and conversion redesigns by Henry Ochenge.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#portfolio">Portfolio</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="audit.html">Free Audit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="index.html#services">Custom HTML/CSS/JS</a></li>
+            <li><a href="index.html#services">Shopify Stores</a></li>
+            <li><a href="index.html#services">Wix &amp; Squarespace</a></li>
+            <li><a href="index.html#services">WordPress &amp; Speed Fixes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Let’s Talk</h4>
+          <p style="font-size: 0.9rem; color: var(--text-muted-dark); margin-bottom: 14px;">
+            DM <strong>"AUDIT"</strong> to <strong>@ochengebuilds</strong> on Facebook or Instagram.
+          </p>
+          <a href="audit.html" class="btn btn-accent">Free Website Audit</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2027 Ochenge Builds. All rights reserved.</span>
+        <span>Facebook &amp; Instagram: @ochengebuilds</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Pre-fill URL if passed from homepage quick input
+      const params = new URLSearchParams(window.location.search);
+      const siteParam = params.get("site");
+      const urlInput = document.getElementById("auditUrl");
+      const dmBox = document.getElementById("dmMessageText");
+
+      if (siteParam && urlInput) {
+        urlInput.value = siteParam;
+        if (dmBox) {
+          dmBox.textContent = `AUDIT — Hi Henry! I’d love a Free Website Audit for ${siteParam}. Main goal: faster speed & more customers.`;
+        }
+      }
+
+      // Build formatted audit request summary on submit
+      const form = document.getElementById("auditRequestForm");
+      const banner = document.getElementById("auditStatusBanner");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("auditName")?.value.trim() || "";
+          const email = document.getElementById("auditEmail")?.value.trim() || "";
+          const site = document.getElementById("auditUrl")?.value.trim() || "";
+          const goal = document.getElementById("auditPlatform")?.value || "";
+          const notes = document.getElementById("auditNotes")?.value.trim() || "";
+
+          if (dmBox) {
+            dmBox.textContent =
+              `AUDIT — Name: ${name} | Email: ${email} | Site: ${site} | Focus: ${goal}` +
+              (notes ? ` | Notes: ${notes}` : "");
+          }
+          banner?.classList.add("visible");
+        });
+      }
+
+      // One-click copy helper
+      const copyBtn = document.getElementById("copyAuditBtn");
+      const feedback = document.getElementById("copyFeedback");
+      copyBtn?.addEventListener("click", async () => {
+        const text = dmBox?.textContent?.trim() || "";
+        try {
+          await navigator.clipboard.writeText(text);
+          if (feedback) feedback.textContent = "Copied to clipboard!";
+        } catch {
+          if (feedback) feedback.textContent = "Select and copy the text above.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
