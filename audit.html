@@ -167,10 +167,10 @@
       <div class="container">
         <span class="eyebrow">Free Website Audit</span>
         <h1>
-          Get A Straight-Talking Look At <span class="accent-text">Your Website</span>
+          Get A Straight Talking Look At <span class="accent-text">Your Website</span>
         </h1>
         <p class="lead-dark" style="margin-top: 12px; max-width: 680px;">
-          Tell me about your site below—or copy the quick <strong>"AUDIT"</strong> message and send it straight to <strong>@ochengebuilds</strong> on Facebook or Instagram.
+          Tell me about your site below or copy the quick <strong>"AUDIT"</strong> message and send it straight to <strong>@ochengebuilds</strong> on Facebook or Instagram.
         </p>
       </div>
     </section>
@@ -187,69 +187,80 @@
             Written in plain everyday English—no tech buzzwords, no pushy sales script.
           </p>
 
-          <form id="auditRequestForm">
-            <div class="field-group">
-              <label for="auditName">Your Name</label>
-              <input
-                type="text"
-                id="auditName"
-                class="field-control"
-                placeholder="e.g. Grace Mwangi"
-                required
-              />
-            </div>
+          <form id="auditRequestForm" action="https://api.web3forms.com/submit" method="POST" style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px;">
+  <input type="hidden" name="access_key" value="d0fe783b-7d7b-4695-b99f-538515add645" />
+  <input type="hidden" name="subject" value="New Free Website Audit Request — Ochenge Builds" />
+  <input type="hidden" name="from_name" value="Ochenge Builds Website" />
+  <input type="checkbox" name="botcheck" style="display: none;" />
 
-            <div class="field-group">
-              <label for="auditEmail">Your Email</label>
-              <input
-                type="email"
-                id="auditEmail"
-                class="field-control"
-                placeholder="you@example.com"
-                required
-              />
-            </div>
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <label for="auditName" style="font-weight: 600;">Your Name</label>
+    <input
+      type="text"
+      id="auditName"
+      name="name"
+      placeholder="e.g. Grace J"
+      required
+      style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; box-sizing: border-box;"
+    />
+  </div>
 
-            <div class="field-group">
-              <label for="auditUrl">Current Website Link (or "No site yet")</label>
-              <input
-                type="text"
-                id="auditUrl"
-                class="field-control"
-                placeholder="https://yourwebsite.com"
-                required
-              />
-            </div>
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <label for="auditEmail" style="font-weight: 600;">Your Email</label>
+    <input
+      type="email"
+      id="auditEmail"
+      name="email"
+      placeholder="you@example.com"
+      required
+      style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; box-sizing: border-box;"
+    />
+  </div>
 
-            <div class="field-group">
-              <label for="auditPlatform">Current Setup / Goal</label>
-              <select id="auditPlatform" class="field-control">
-                <option value="Speed Fix">Speed Fix (site feels slow)</option>
-                <option value="Conversion Redesign">Conversion Redesign (traffic not converting)</option>
-                <option value="Custom HTML/CSS/JS Build">New Custom-Coded Website (HTML/CSS/JS)</option>
-                <option value="Shopify Store">Shopify Store Build or Tweaks</option>
-                <option value="Wix / Squarespace / WordPress">Wix, Squarespace, or WordPress Help</option>
-              </select>
-            </div>
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <label for="auditUrl" style="font-weight: 600;">Current Website Link (or "No site yet")</label>
+    <input
+      type="text"
+      id="auditUrl"
+      name="website"
+      placeholder="https://yourwebsite.com"
+      required
+      style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; box-sizing: border-box;"
+    />
+  </div>
 
-            <div class="field-group">
-              <label for="auditNotes">What’s Frustrating You Most Right Now?</label>
-              <textarea
-                id="auditNotes"
-                rows="4"
-                class="field-control"
-                placeholder="Example: Visitors click my link on their phone, but few message or buy—and my old developer stopped replying."
-              ></textarea>
-            </div>
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <label for="auditPlatform" style="font-weight: 600;">Current Setup / Goal</label>
+    <select
+      id="auditPlatform"
+      name="goal"
+      style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; background: #fff; box-sizing: border-box;"
+    >
+      <option value="Speed Fix (site feels slow)">Speed Fix (site feels slow)</option>
+      <option value="Mobile & Layout Cleanup">Mobile &amp; Layout Cleanup</option>
+      <option value="Shopify Store Build or Tweaks">Shopify Store Build or Tweaks</option>
+      <option value="Custom HTML/CSS/JS Site">Custom HTML/CSS/JS Site</option>
+      <option value="Full Website Redesign">Full Website Redesign</option>
+    </select>
+  </div>
 
-            <button type="submit" class="btn btn-accent" style="width: 100%;">
-              Prepare My Free Audit Request
-            </button>
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <label for="auditNotes" style="font-weight: 600;">What's Frustrating You Most Right Now?</label>
+    <textarea
+      id="auditNotes"
+      name="message"
+      rows="4"
+      placeholder="Example: Visitors click my link on their phone, but few message or buy and my old developer stopped replying."
+      style="width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; resize: vertical; box-sizing: border-box;"
+    ></textarea>
+  </div>
 
-            <div class="status-banner" id="auditStatusBanner">
-              Your audit summary is ready below! You can copy it or send it straight to <strong>@ochengebuilds</strong>.
-            </div>
-          </form>
+  <button type="submit" id="auditSubmitBtn" class="btn btn-accent" style="width: 100%;">
+    Send My Free Audit Request
+  </button>
+
+  <div id="auditConfirmation" class="audit-confirmation-banner" style="display: none; margin-top: 8px;"></div>
+</form>
         </div>
 
         <!-- One-Click DM / Copy Helper -->
@@ -261,7 +272,7 @@
           </p>
 
           <div class="dm-snippet-box" id="dmMessageText">
-            AUDIT — Hi Henry! I’d love a Free Website Audit for [my website URL]. Main goal: faster speed &amp; more customers.
+            AUDIT. Hi Henry! I’d love a Free Website Audit for [my website URL]. Main goal: faster speed &amp; more customers.
           </div>
 
           <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
@@ -272,26 +283,35 @@
           </div>
 
           <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border-dark);">
-            <h4 style="margin-bottom: 12px;">Message Directly On Social</h4>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <a
-                href="https://www.facebook.com/ochengebuilds"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline-light"
-              >
-                <i class="fa-brands fa-facebook"></i> Facebook
-              </a>
-              <a
-                href="https://www.instagram.com/ochengebuilds"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline-light"
-              >
-                <i class="fa-brands fa-instagram"></i> Instagram
-              </a>
-            </div>
-          </div>
+  <h4 style="margin-bottom: 12px;">Message Directly On Social</h4>
+  <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border-dark);">
+  <h4 style="margin-bottom: 12px;">Message Directly On Social</h4>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    <a
+      href="https://www.facebook.com/profile.php?id=61587113324215"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-outline-light"
+    >
+      <i class="fa-brands fa-facebook"></i> Facebook
+    </a>
+    <a
+      href="https://www.instagram.com/ochengebuilds"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-outline-light"
+    >
+      <i class="fa-brands fa-instagram"></i> Instagram
+    </a>
+    <a
+      href="mailto:ochengehenry26@gmail.com"
+      class="btn btn-outline-light"
+    >
+      <i class="fa-solid fa-envelope"></i> Email
+    </a>
+  </div>
+</div>
+</div>
 
           <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border-dark);">
             <h4 style="margin-bottom: 10px;">What You Get</h4>
@@ -368,54 +388,84 @@
 
   <script src="js/script.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      // Pre-fill URL if passed from homepage quick input
-      const params = new URLSearchParams(window.location.search);
-      const siteParam = params.get("site");
-      const urlInput = document.getElementById("auditUrl");
-      const dmBox = document.getElementById("dmMessageText");
+  document.addEventListener("DOMContentLoaded", () => {
+    // 1. Copy default "AUDIT" DM message on the right card (unchanged)
+    const copyBtn = document.getElementById("copyAuditBtn");
+    const dmBox = document.getElementById("dmMessageText");
+    const copyFeedback = document.getElementById("copyFeedback");
 
-      if (siteParam && urlInput) {
-        urlInput.value = siteParam;
-        if (dmBox) {
-          dmBox.textContent = `AUDIT — Hi Henry! I’d love a Free Website Audit for ${siteParam}. Main goal: faster speed & more customers.`;
-        }
-      }
-
-      // Build formatted audit request summary on submit
-      const form = document.getElementById("auditRequestForm");
-      const banner = document.getElementById("auditStatusBanner");
-      if (form) {
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const name = document.getElementById("auditName")?.value.trim() || "";
-          const email = document.getElementById("auditEmail")?.value.trim() || "";
-          const site = document.getElementById("auditUrl")?.value.trim() || "";
-          const goal = document.getElementById("auditPlatform")?.value || "";
-          const notes = document.getElementById("auditNotes")?.value.trim() || "";
-
-          if (dmBox) {
-            dmBox.textContent =
-              `AUDIT — Name: ${name} | Email: ${email} | Site: ${site} | Focus: ${goal}` +
-              (notes ? ` | Notes: ${notes}` : "");
-          }
-          banner?.classList.add("visible");
-        });
-      }
-
-      // One-click copy helper
-      const copyBtn = document.getElementById("copyAuditBtn");
-      const feedback = document.getElementById("copyFeedback");
-      copyBtn?.addEventListener("click", async () => {
-        const text = dmBox?.textContent?.trim() || "";
+    if (copyBtn && dmBox) {
+      copyBtn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(text);
-          if (feedback) feedback.textContent = "Copied to clipboard!";
-        } catch {
-          if (feedback) feedback.textContent = "Select and copy the text above.";
+          await navigator.clipboard.writeText(dmBox.textContent.trim());
+          if (copyFeedback) copyFeedback.textContent = "Copied!";
+          setTimeout(() => {
+            if (copyFeedback) copyFeedback.textContent = "";
+          }, 2500);
+        } catch (err) {
+          if (copyFeedback) copyFeedback.textContent = "Select and copy the text above.";
         }
       });
-    });
-  </script>
+    }
+
+    // 2. Submit audit form directly to Web3Forms -> ochengehenry26@gmail.com
+    const form = document.getElementById("auditRequestForm");
+    const submitBtn = document.getElementById("auditSubmitBtn");
+    const confirmationBox = document.getElementById("auditConfirmation");
+
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+        }
+
+        try {
+          const formData = new FormData(form);
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+          });
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            form.reset();
+            if (confirmationBox) {
+              confirmationBox.style.display = "block";
+              confirmationBox.style.padding = "14px 16px";
+              confirmationBox.style.borderRadius = "8px";
+              confirmationBox.style.border = "1px solid #22c55e";
+              confirmationBox.style.backgroundColor = "#f0fdf4";
+              confirmationBox.style.color = "#166534";
+              confirmationBox.textContent =
+                "Sent! Your audit request is now in my email inbox. I'll get back to you by email within 12 hours.";
+            }
+          } else {
+            throw new Error(result.message || "Submission failed");
+          }
+        } catch (error) {
+          if (confirmationBox) {
+            confirmationBox.style.display = "block";
+            confirmationBox.style.padding = "14px 16px";
+            confirmationBox.style.borderRadius = "8px";
+            confirmationBox.style.border = "1px solid #ef4444";
+            confirmationBox.style.backgroundColor = "#fef2f2";
+            confirmationBox.style.color = "#991b1b";
+            confirmationBox.textContent =
+              "Could not send right now. Please try again or use the Email button on the right.";
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send My Free Audit Request";
+          }
+        }
+      });
+    }
+  });
+</script>
 </body>
 </html>
