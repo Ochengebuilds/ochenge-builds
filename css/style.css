@@ -1226,3 +1226,57 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+/* Mobile swipe slider for .reviews-grid (desktop stays a grid) */
+@media (max-width: 768px) {
+  .reviews-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    padding-bottom: 12px;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .reviews-grid::-webkit-scrollbar {
+    display: none; /* Chrome / Safari */
+  }
+
+  .reviews-grid .review-card {
+    flex: 0 0 85%; /* Shows 1 card + peek of the next card so users know to swipe */
+    scroll-snap-align: start;
+  }
+}
+.reviews-dots {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .reviews-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .reviews-dots button,
+  .reviews-dots span {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: background 0.25s ease, width 0.25s ease;
+  }
+
+  .reviews-dots button.active,
+  .reviews-dots span.active {
+    width: 20px;
+    border-radius: 999px;
+    background: #ff5500;
+  }
+}

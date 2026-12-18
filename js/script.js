@@ -139,3 +139,43 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+const reviewsGrid = document.querySelector(".reviews-grid");
+const reviewDots = document.querySelectorAll(".reviews-dots button, .reviews-dots span");
+
+if (reviewsGrid && reviewDots.length) {
+  const reviewCards = reviewsGrid.querySelectorAll(".review-card");
+
+  const setActiveDot = (index) => {
+    reviewDots.forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === index);
+    });
+  };
+
+  reviewDots.forEach((dot, idx) => {
+    dot.addEventListener("click", () => {
+      const targetCard = reviewCards[idx];
+      if (!targetCard) return;
+
+      setActiveDot(idx);
+      reviewsGrid.scrollTo({
+        left: targetCard.offsetLeft - reviewsGrid.offsetLeft,
+        behavior: "smooth"
+      });
+    });
+  });
+
+  reviewsGrid.addEventListener(
+    "scroll",
+    () => {
+      const card = reviewCards[0];
+      if (!card) return;
+      const step = card.offsetWidth + 16;
+      const activeIndex = Math.min(
+        reviewDots.length - 1,
+        Math.max(0, Math.round(reviewsGrid.scrollLeft / step))
+      );
+      setActiveDot(activeIndex);
+    },
+    { passive: true }
+  );
+}
